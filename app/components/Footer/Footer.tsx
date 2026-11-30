@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { FaInstagram, FaPinterest, FaBehance } from "react-icons/fa";
+import { FaInstagram, FaBehance, FaFacebook } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -14,14 +14,13 @@ const socials = [
   {
     label: "Instagram",
     icon: FaInstagram,
-    href: "https://instagram.com/yourname",
+    href: "https://www.instagram.com/tatia_zhozhadze_photograph/",
   },
   {
-    label: "Pinterest",
-    icon: FaPinterest,
-    href: "https://pinterest.com/yourname",
+    label: "Facebook",
+    icon: FaFacebook,
+    href: "https://www.facebook.com/profile.php?id=61564135287614&mibextid=wwXIfr&rdid=Wo95wPPcvyWzxacO&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1FqvNap6i2%2F%3Fmibextid%3DwwXIfr#",
   },
-  { label: "Behance", icon: FaBehance, href: "https://behance.net/yourname" },
 ];
 
 const Footer = () => {
@@ -45,6 +44,7 @@ const Footer = () => {
 
   return (
     <footer
+      id="footer"
       ref={container}
       className="w-full bg-[#1F1C18] px-6 pb-8 pt-24 text-[#E8E4DC] md:px-12 md:pt-32 lg:px-20"
     >
@@ -127,7 +127,7 @@ const Footer = () => {
                   href="tel:+000000000000"
                   className="transition-opacity hover:opacity-60"
                 >
-                  +00 000 000 000
+                  +995 555 65 42 25
                 </a>
               </li>
               <li>Available worldwide</li>

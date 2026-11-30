@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
+
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",

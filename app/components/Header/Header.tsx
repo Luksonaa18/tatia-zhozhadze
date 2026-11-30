@@ -2,18 +2,23 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IoMenu, IoClose } from "react-icons/io5";
 
-
 const menuItems = [
-  { label: "მთავარი", href: "/" },
-  { label: "გალერეა", href: "/gallery" },
-  { label: "კონტაქტი", href: "/contact" },
+  { label: "Home", href: "/" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Contact", href: "/#footer" },
 ];
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(()=>{
+    document.body.style.overflow = isOpen ? "hidden" : "auto"
+    return ()=>{
+        document.body.style.overflow = "auto"
+    }
+  },[isOpen])
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -37,10 +42,11 @@ const Header = () => {
       <header className="z-40 h-16 w-full">
         <nav className="flex items-center justify-between p-4 md:px-10 lg:px-20">
           <Link href="/" aria-label="Home">
-            <h1 className="font-serif text-2xl italic">TZ</h1>
+            <h1 className="font-serif text-xl italic">
+              tatia_zhozhadze_photograph
+            </h1>
           </Link>
 
-          
           <ul className="hidden items-center gap-10 md:flex">
             {menuItems.map((item) => (
               <li key={item.href}>
@@ -54,7 +60,6 @@ const Header = () => {
             ))}
           </ul>
 
-          
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open menu"
